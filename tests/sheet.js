@@ -1,0 +1,3 @@
+// Contact sheet for reviewing screenshots: node sheet.js out.png a.png b.png ...
+const { chromium } = require('playwright'), fs = require('fs'); const [out, ...f] = process.argv.slice(2);
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1600, height: 100 } }); await p.setContent(`<body style="margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#888">${f.map(x => `<img style="width:100%" src="data:image/png;base64,${fs.readFileSync(x, 'base64')}">`).join('')}`); await p.screenshot({ path: out, fullPage: true }); await b.close(); })();
